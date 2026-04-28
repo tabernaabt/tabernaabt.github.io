@@ -1,0 +1,479 @@
+:root {
+  color-scheme: light;
+  --ink: #171512;
+  --muted: #645f57;
+  --line: #ded8cf;
+  --paper: #fbfaf6;
+  --panel: #ffffff;
+  --amber: #d7932f;
+  --amber-dark: #865116;
+  --green: #315f4b;
+  --red: #b24235;
+  --shadow: 0 18px 60px rgba(23, 21, 18, 0.14);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+.file-button {
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  min-height: 42px;
+  border-radius: 8px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+button:hover,
+.file-button:hover {
+  filter: brightness(1.06);
+}
+
+.ghost-button {
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.danger-button {
+  background: var(--red);
+}
+
+.icon-close {
+  width: 42px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 56px;
+}
+
+.venue-header {
+  min-height: 380px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  background: #27211b;
+  color: #fff;
+  display: grid;
+  align-items: end;
+  box-shadow: var(--shadow);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(18, 14, 10, 0.92), rgba(18, 14, 10, 0.26)),
+    url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=80")
+      center/cover;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: 28px;
+  align-items: end;
+  padding: clamp(24px, 5vw, 56px);
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 14px;
+  font-size: clamp(2.3rem, 7vw, 5.4rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+  max-width: 760px;
+}
+
+.hero-content p:not(.eyebrow) {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(1rem, 2vw, 1.22rem);
+  line-height: 1.55;
+  max-width: 720px;
+}
+
+.promo-box {
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.promo-box span {
+  display: block;
+  color: var(--amber);
+  font-weight: 850;
+  margin-bottom: 8px;
+}
+
+.promo-box strong {
+  display: block;
+  line-height: 1.4;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+  margin: 28px 0 16px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 18px;
+}
+
+.category-tabs button {
+  flex: 0 0 auto;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.category-tabs button.active {
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.menu-card {
+  text-align: left;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0;
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: 170px 1fr;
+  overflow: hidden;
+}
+
+.menu-card img,
+.item-dialog img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #ece6db;
+}
+
+.menu-card-body {
+  padding: 14px;
+}
+
+.menu-card h3 {
+  margin-bottom: 8px;
+  font-size: 1.03rem;
+}
+
+.menu-card p {
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.price-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--amber-dark);
+  font-weight: 850;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 34px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.item-dialog {
+  width: min(880px, calc(100% - 28px));
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: var(--shadow);
+}
+
+.item-dialog::backdrop {
+  background: rgba(20, 17, 14, 0.58);
+}
+
+.item-dialog .icon-close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  background: rgba(23, 21, 18, 0.78);
+}
+
+.item-dialog-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1fr);
+}
+
+.item-dialog-layout > div {
+  padding: clamp(22px, 4vw, 38px);
+}
+
+.dialog-category,
+.dialog-price {
+  color: var(--amber-dark);
+  font-weight: 850;
+}
+
+.item-dialog h2 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.detail-list {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+}
+
+.detail-list div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.detail-list dt {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.detail-list dd {
+  margin: 0;
+}
+
+.editor-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(520px, 100%);
+  background: #fff;
+  z-index: 20;
+  box-shadow: -24px 0 70px rgba(0, 0, 0, 0.22);
+  padding: 20px;
+  overflow-y: auto;
+  transform: translateX(104%);
+  transition: transform 180ms ease;
+}
+
+.editor-panel.open {
+  transform: translateX(0);
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.editor-header h2 {
+  margin-bottom: 0;
+}
+
+.editor-actions,
+.form-row,
+.inline-fields {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.file-button input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.editor-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  display: grid;
+  gap: 13px;
+}
+
+.editor-card h3 {
+  margin-bottom: 0;
+}
+
+.inline-fields label {
+  flex: 1 1 220px;
+}
+
+.editable-list {
+  display: grid;
+  gap: 8px;
+}
+
+.editable-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.editable-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.editable-row button {
+  min-height: 34px;
+  padding: 0 10px;
+}
+
+.scrim {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(20, 17, 14, 0.42);
+}
+
+.scrim.open {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 10px;
+  }
+
+  .venue-header {
+    min-height: 500px;
+  }
+
+  .hero-photo {
+    background:
+      linear-gradient(0deg, rgba(18, 14, 10, 0.94), rgba(18, 14, 10, 0.18)),
+      var(--hero-image, url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=80"))
+        center/cover;
+  }
+
+  .hero-content,
+  .toolbar,
+  .item-dialog-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .item-dialog-layout {
+    grid-template-rows: 280px 1fr;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 10px;
+  }
+
+  .menu-card {
+    grid-template-rows: 132px 1fr;
+  }
+
+  .menu-card-body {
+    padding: 12px;
+  }
+
+  .editor-actions button,
+  .editor-actions .file-button,
+  .form-row button {
+    flex: 1 1 130px;
+  }
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taproom Menu</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="venue-header">
+        <div class="hero-photo" id="heroPhoto"></div>
+        <div class="hero-content">
+          <div>
+            <p class="eyebrow" id="venueTagline">Craft beer, kitchen, and good company</p>
+            <h1 id="venueName">The Copper Tap</h1>
+            <p id="venueDescription">
+              Local beers, rotating guest taps, comfort dishes, and weekly specials.
+            </p>
+          </div>
+          <aside class="promo-box" aria-label="Current promotions">
+            <span>Today</span>
+            <strong id="venuePromotion">Happy hour 4-7 PM: 2-for-1 house lager</strong>
+          </aside>
+        </div>
+      </header>
+
+      <main>
+        <section class="toolbar" aria-label="Menu controls">
+          <div class="search-wrap">
+            <label for="menuSearch">Search menu</label>
+            <input id="menuSearch" type="search" placeholder="Search beer, food, drinks..." />
+          </div>
+          <button class="ghost-button" id="staffToggle" type="button">Staff edit</button>
+        </section>
+
+        <nav class="category-tabs" id="categoryTabs" aria-label="Menu categories"></nav>
+        <section class="menu-grid" id="menuGrid" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <dialog class="item-dialog" id="itemDialog">
+      <button class="icon-close" id="closeItemDialog" type="button" aria-label="Close item details">x</button>
+      <div class="item-dialog-layout">
+        <img id="dialogImage" alt="" />
+        <div>
+          <p class="dialog-category" id="dialogCategory"></p>
+          <h2 id="dialogTitle"></h2>
+          <p class="dialog-price" id="dialogPrice"></p>
+          <p id="dialogDescription"></p>
+          <dl class="detail-list" id="dialogDetails"></dl>
+        </div>
+      </div>
+    </dialog>
+
+    <aside class="editor-panel" id="editorPanel" aria-label="Staff editor" aria-hidden="true">
+      <div class="editor-header">
+        <div>
+          <p class="eyebrow">Staff mode</p>
+          <h2>Edit menu</h2>
+        </div>
+        <button class="icon-close" id="closeEditor" type="button" aria-label="Close editor">x</button>
+      </div>
+
+      <div class="editor-actions">
+        <button id="exportData" type="button">Export menu</button>
+        <label class="file-button">
+          Import menu
+          <input id="importData" type="file" accept="application/json" />
+        </label>
+        <button class="danger-button" id="resetDemo" type="button">Reset demo</button>
+      </div>
+
+      <form id="venueForm" class="editor-card">
+        <h3>Bar header</h3>
+        <label>
+          Bar name
+          <input name="name" required />
+        </label>
+        <label>
+          Short tagline
+          <input name="tagline" />
+        </label>
+        <label>
+          Description
+          <textarea name="description" rows="3"></textarea>
+        </label>
+        <label>
+          Promotion
+          <textarea name="promotion" rows="2"></textarea>
+        </label>
+        <label>
+          Header photo
+          <input name="image" type="file" accept="image/*" />
+        </label>
+        <button type="submit">Save header</button>
+      </form>
+
+      <form id="categoryForm" class="editor-card">
+        <h3>Categories</h3>
+        <div class="inline-fields">
+          <label>
+            Category name
+            <input name="categoryName" placeholder="IPAs, Burgers, Cocktails" required />
+          </label>
+          <button type="submit">Add</button>
+        </div>
+        <div class="editable-list" id="categoryEditorList"></div>
+      </form>
+
+      <form id="itemForm" class="editor-card">
+        <h3 id="itemFormTitle">Add menu item</h3>
+        <input name="id" type="hidden" />
+        <label>
+          Category
+          <select name="categoryId" required></select>
+        </label>
+        <label>
+          Item name
+          <input name="name" required />
+        </label>
+        <label>
+          Price
+          <input name="price" placeholder="$8.50" required />
+        </label>
+        <label>
+          Thumbnail / product image
+          <input name="image" type="file" accept="image/*" />
+        </label>
+        <label>
+          Short description
+          <textarea name="description" rows="3" required></textarea>
+        </label>
+        <label>
+          Details
+          <textarea name="details" rows="4" placeholder="ABV: 6.5%&#10;Origin: Local brewery&#10;Contains: Gluten"></textarea>
+        </label>
+        <div class="form-row">
+          <button type="submit">Save item</button>
+          <button class="ghost-button" id="cancelItemEdit" type="button">Cancel</button>
+        </div>
+      </form>
+
+      <section class="editor-card">
+        <h3>Current items</h3>
+        <div class="editable-list" id="itemEditorList"></div>
+      </section>
+    </aside>
+
+    <div class="scrim" id="scrim"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
